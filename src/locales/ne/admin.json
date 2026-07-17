@@ -1,0 +1,122 @@
+{
+  "academicYears": {
+    "title": "शैक्षिक वर्ष",
+    "createButton": "नयाँ शैक्षिक वर्ष",
+    "current": "हालको",
+    "table": { "name": "नाम", "startDate": "सुरु मिति", "endDate": "अन्त्य मिति", "status": "स्थिति" },
+    "dialog": {
+      "title": "नयाँ शैक्षिक वर्ष",
+      "name": "नाम",
+      "namePlaceholder": "जस्तै २०८३",
+      "startDate": "सुरु मिति",
+      "endDate": "अन्त्य मिति",
+      "isCurrent": "हालको वर्षको रूपमा चिन्ह लगाउनुहोस्"
+    },
+    "empty": "अहिलेसम्म कुनै शैक्षिक वर्ष छैन। सुरु गर्न एउटा थप्नुहोस्।"
+  },
+  "classes": {
+    "title": "कक्षा र सेक्सन",
+    "createClassButton": "नयाँ कक्षा",
+    "createSectionButton": "नयाँ सेक्सन",
+    "sortOrder": "क्रम",
+    "classTeacher": "कक्षा शिक्षक",
+    "noClassTeacher": "कक्षा शिक्षक तोकिएको छैन",
+    "dialog": {
+      "newClass": "नयाँ कक्षा",
+      "newSection": "नयाँ सेक्सन",
+      "className": "कक्षाको नाम",
+      "classNamePlaceholder": "जस्तै कक्षा ७",
+      "sectionName": "सेक्सनको नाम",
+      "sectionNamePlaceholder": "जस्तै A",
+      "sortOrder": "क्रम",
+      "sortOrderPlaceholder": "जस्तै ७",
+      "selectClassTeacher": "कक्षा शिक्षक (वैकल्पिक)",
+      "none": "कोही छैन"
+    },
+    "empty": "अहिलेसम्म कुनै कक्षा छैन। सुरु गर्न एउटा थप्नुहोस्।"
+  },
+  "teachers": {
+    "title": "शिक्षकहरू",
+    "createButton": "नयाँ शिक्षक",
+    "table": { "name": "नाम", "phone": "फोन नम्बर" },
+    "dialog": {
+      "title": "नयाँ शिक्षक",
+      "fullName": "पुरा नाम",
+      "phone": "फोन नम्बर",
+      "password": "पासवर्ड (वैकल्पिक)",
+      "passwordHint": "खाली छोड्नुभयो भने पूर्वनिर्धारित पासवर्ड \"changeme123\" प्रयोग हुनेछ"
+    },
+    "empty": "अहिलेसम्म कुनै शिक्षक छैन। सुरु गर्न एउटा थप्नुहोस्।"
+  },
+  "students": {
+    "title": "विद्यार्थीहरू",
+    "createButton": "नयाँ विद्यार्थी",
+    "searchPlaceholder": "नामले विद्यार्थी खोज्नुहोस्…",
+    "filterBySection": "सेक्सनद्वारा फिल्टर गर्नुहोस्",
+    "allSections": "सबै सेक्सन",
+    "table": { "name": "नाम", "section": "सेक्सन", "rollNo": "रोल नं.", "guardian": "अभिभावक" },
+    "empty": "अहिलेसम्म कुनै विद्यार्थी छैन।",
+    "dialog": {
+      "createTitle": "नयाँ विद्यार्थी",
+      "editTitle": "विद्यार्थी सम्पादन गर्नुहोस्",
+      "fullName": "पुरा नाम",
+      "dob": "जन्म मिति",
+      "gender": "लिङ्ग",
+      "guardiansSection": "अभिभावकहरू",
+      "addGuardian": "अभिभावक थप्नुहोस्",
+      "removeGuardian": "हटाउनुहोस्",
+      "guardianName": "अभिभावकको नाम",
+      "guardianPhone": "अभिभावकको फोन नम्बर",
+      "guardianRelation": "नाता",
+      "guardianRelationPlaceholder": "जस्तै बुबा, आमा",
+      "primaryGuardian": "मुख्य अभिभावक",
+      "enrollmentSection": "भर्ना",
+      "academicYear": "शैक्षिक वर्ष",
+      "section": "सेक्सन",
+      "rollNo": "रोल नं."
+    },
+    "detail": {
+      "title": "विद्यार्थी विवरण",
+      "guardians": "अभिभावकहरू",
+      "enrollments": "भर्ना इतिहास",
+      "noGuardians": "कुनै अभिभावक दर्ता छैन",
+      "noEnrollments": "कुनै भर्ना दर्ता छैन",
+      "primary": "मुख्य"
+    }
+  },
+  "import": {
+    "title": "विद्यार्थी आयात गर्नुहोस् (CSV)",
+    "description": "छानिएको शैक्षिक वर्षको लागि विद्यार्थीहरू एकैचोटि थप्न CSV फाइल अपलोड गर्नुहोस्।",
+    "academicYear": "शैक्षिक वर्ष",
+    "dropzone": "CSV फाइल यहाँ तान्नुहोस्, वा क्लिक गरेर छान्नुहोस्",
+    "chosenFile": "छानिएको फाइल: {{name}}",
+    "downloadTemplate": "CSV टेम्प्लेट डाउनलोड गर्नुहोस्",
+    "importButton": "आयात गर्नुहोस्",
+    "importing": "आयात हुँदैछ…",
+    "resultsTitle": "आयात नतिजा",
+    "created_one": "{{count}} विद्यार्थी थपियो",
+    "created_other": "{{count}} विद्यार्थीहरू थपिए",
+    "errorsTitle": "त्रुटि भएका पङ्क्तिहरू",
+    "row": "पङ्क्ति",
+    "error": "त्रुटि",
+    "noErrors": "सबै पङ्क्ति सफलतापूर्वक आयात भयो।",
+    "columnsHint": "आवश्यक स्तम्भहरू: full_name, dob, gender, class_name, section_name, roll_no, guardian_full_name, guardian_phone, guardian_relation"
+  },
+  "promote": {
+    "title": "विद्यार्थी उकास्नुहोस्",
+    "description": "एउटा सेक्सनका सबै सक्रिय विद्यार्थीलाई अर्को शैक्षिक वर्षको सेक्सनमा सार्नुहोस्।",
+    "fromSection": "बाट सेक्सन",
+    "toAcademicYear": "शैक्षिक वर्षमा",
+    "toSection": "सेक्सनमा",
+    "previewButton": "सूची हेर्नुहोस्",
+    "confirmButton": "उकास पुष्टि गर्नुहोस्",
+    "promoting": "उकास हुँदैछ…",
+    "resultTitle": "उकास नतिजा",
+    "promoted_one": "{{count}} विद्यार्थी उकासियो",
+    "promoted_other": "{{count}} विद्यार्थीहरू उकासिए",
+    "skippedTitle": "छोडिएका",
+    "skippedReason": "पहिले नै लक्षित शैक्षिक वर्षमा भर्ना भइसकेको",
+    "selectSectionFirst": "सूची हेर्न स्रोत सेक्सन छान्नुहोस्",
+    "previewRoster": "उकास हुने विद्यार्थी सूची ({{count}})"
+  }
+}

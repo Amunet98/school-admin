@@ -1,0 +1,122 @@
+{
+  "academicYears": {
+    "title": "Academic Years",
+    "createButton": "New academic year",
+    "current": "Current",
+    "table": { "name": "Name", "startDate": "Start date", "endDate": "End date", "status": "Status" },
+    "dialog": {
+      "title": "New academic year",
+      "name": "Name",
+      "namePlaceholder": "e.g. 2083",
+      "startDate": "Start date",
+      "endDate": "End date",
+      "isCurrent": "Mark as current year"
+    },
+    "empty": "No academic years yet. Create one to get started."
+  },
+  "classes": {
+    "title": "Classes & Sections",
+    "createClassButton": "New class",
+    "createSectionButton": "New section",
+    "sortOrder": "Sort order",
+    "classTeacher": "Class teacher",
+    "noClassTeacher": "No class teacher assigned",
+    "dialog": {
+      "newClass": "New class",
+      "newSection": "New section",
+      "className": "Class name",
+      "classNamePlaceholder": "e.g. Class 7",
+      "sectionName": "Section name",
+      "sectionNamePlaceholder": "e.g. A",
+      "sortOrder": "Sort order",
+      "sortOrderPlaceholder": "e.g. 7",
+      "selectClassTeacher": "Class teacher (optional)",
+      "none": "None"
+    },
+    "empty": "No classes yet. Create one to get started."
+  },
+  "teachers": {
+    "title": "Teachers",
+    "createButton": "New teacher",
+    "table": { "name": "Name", "phone": "Phone" },
+    "dialog": {
+      "title": "New teacher",
+      "fullName": "Full name",
+      "phone": "Phone",
+      "password": "Password (optional)",
+      "passwordHint": "Leave blank to use the default password \"changeme123\""
+    },
+    "empty": "No teachers yet. Create one to get started."
+  },
+  "students": {
+    "title": "Students",
+    "createButton": "New student",
+    "searchPlaceholder": "Search students by name…",
+    "filterBySection": "Filter by section",
+    "allSections": "All sections",
+    "table": { "name": "Name", "section": "Section", "rollNo": "Roll no.", "guardian": "Guardian" },
+    "empty": "No students yet.",
+    "dialog": {
+      "createTitle": "New student",
+      "editTitle": "Edit student",
+      "fullName": "Full name",
+      "dob": "Date of birth",
+      "gender": "Gender",
+      "guardiansSection": "Guardians",
+      "addGuardian": "Add guardian",
+      "removeGuardian": "Remove",
+      "guardianName": "Guardian name",
+      "guardianPhone": "Guardian phone",
+      "guardianRelation": "Relation",
+      "guardianRelationPlaceholder": "e.g. father, mother",
+      "primaryGuardian": "Primary guardian",
+      "enrollmentSection": "Enrollment",
+      "academicYear": "Academic year",
+      "section": "Section",
+      "rollNo": "Roll no."
+    },
+    "detail": {
+      "title": "Student details",
+      "guardians": "Guardians",
+      "enrollments": "Enrollment history",
+      "noGuardians": "No guardians on file",
+      "noEnrollments": "No enrollments on file",
+      "primary": "Primary"
+    }
+  },
+  "import": {
+    "title": "Import students (CSV)",
+    "description": "Upload a CSV file to bulk-create students for the selected academic year.",
+    "academicYear": "Academic year",
+    "dropzone": "Drag a CSV file here, or click to choose one",
+    "chosenFile": "Selected file: {{name}}",
+    "downloadTemplate": "Download CSV template",
+    "importButton": "Import",
+    "importing": "Importing…",
+    "resultsTitle": "Import results",
+    "created_one": "{{count}} student created",
+    "created_other": "{{count}} students created",
+    "errorsTitle": "Rows with errors",
+    "row": "Row",
+    "error": "Error",
+    "noErrors": "All rows imported successfully.",
+    "columnsHint": "Expected columns: full_name, dob, gender, class_name, section_name, roll_no, guardian_full_name, guardian_phone, guardian_relation"
+  },
+  "promote": {
+    "title": "Promote students",
+    "description": "Move every active student from one section to a section in another academic year.",
+    "fromSection": "From section",
+    "toAcademicYear": "To academic year",
+    "toSection": "To section",
+    "previewButton": "Preview roster",
+    "confirmButton": "Confirm promotion",
+    "promoting": "Promoting…",
+    "resultTitle": "Promotion result",
+    "promoted_one": "{{count}} student promoted",
+    "promoted_other": "{{count}} students promoted",
+    "skippedTitle": "Skipped",
+    "skippedReason": "Already enrolled in target academic year",
+    "selectSectionFirst": "Select a source section to see its roster",
+    "previewRoster": "Roster to promote ({{count}})"
+  }
+}

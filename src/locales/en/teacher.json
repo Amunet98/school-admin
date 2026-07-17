@@ -1,0 +1,27 @@
+{
+  "mySections": {
+    "title": "My Sections",
+    "empty": "You aren't a class teacher for any section yet.",
+    "openAttendance": "Mark attendance"
+  },
+  "attendance": {
+    "title": "Attendance",
+    "date": "Date",
+    "today": "Today",
+    "present": "Present",
+    "absent": "Absent",
+    "late": "Late",
+    "leave": "Leave",
+    "absentCount_one": "{{count}} absent",
+    "absentCount_other": "{{count}} absent",
+    "allPresent": "All present",
+    "markAllPresent": "Mark all present",
+    "submitButton": "Submit attendance",
+    "submitting": "Submitting…",
+    "submitSuccess": "Attendance saved",
+    "submitError": "Couldn't save attendance. Please try again.",
+    "rollNo": "Roll",
+    "noStudents": "No students in this section",
+    "editingPastDate": "Editing a past date — changes will overwrite the existing record."
+  }
+}

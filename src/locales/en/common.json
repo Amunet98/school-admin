@@ -1,0 +1,49 @@
+{
+  "appName": "School Staff",
+  "actions": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "create": "Create",
+    "edit": "Edit",
+    "delete": "Delete",
+    "submit": "Submit",
+    "close": "Close",
+    "confirm": "Confirm",
+    "back": "Back",
+    "retry": "Retry",
+    "download": "Download",
+    "upload": "Upload",
+    "search": "Search",
+    "view": "View"
+  },
+  "status": {
+    "loading": "Loading…",
+    "saving": "Saving…",
+    "error": "Something went wrong",
+    "empty": "Nothing here yet",
+    "success": "Success"
+  },
+  "labels": {
+    "name": "Name",
+    "fullName": "Full name",
+    "phone": "Phone",
+    "password": "Password",
+    "date": "Date",
+    "yes": "Yes",
+    "no": "No",
+    "role": "Role",
+    "gender": "Gender",
+    "male": "Male",
+    "female": "Female",
+    "other": "Other",
+    "dob": "Date of birth"
+  },
+  "language": "Language",
+  "logout": "Log out",
+  "validation": {
+    "required": "This field is required",
+    "invalidPhone": "Enter a valid 10-digit phone number",
+    "minLength": "Must be at least {{count}} characters",
+    "invalidDate": "Enter a valid date"
+  }
+}

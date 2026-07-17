@@ -1,0 +1,18 @@
+{
+  "admin": {
+    "academicYears": "Academic Years",
+    "classes": "Classes & Sections",
+    "teachers": "Teachers",
+    "students": "Students",
+    "import": "Import CSV",
+    "promote": "Promote Students"
+  },
+  "teacher": {
+    "mySections": "My Sections",
+    "attendance": "Attendance"
+  },
+  "noAccess": {
+    "title": "No access yet",
+    "body": "Your account isn't set up for this app yet. Please contact your school admin."
+  }
+}
