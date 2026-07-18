@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { Download, Upload } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { PageHeader } from '@/components/PageHeader'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { useAcademicYears } from '@/api/academics'
@@ -66,8 +67,7 @@ export function ImportPage() {
 
   return (
     <div className="flex flex-col gap-4">
-      <h1 className="text-xl font-semibold">{t('import.title')}</h1>
-      <p className="text-sm text-muted-foreground">{t('import.description')}</p>
+      <PageHeader title={t('import.title')} description={t('import.description')} />
 
       <div className="flex flex-col gap-3 sm:max-w-md">
         <div>

@@ -4,8 +4,10 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
-import { MessageSquareText, Plus } from 'lucide-react'
+import { Megaphone, MessageSquareText, Plus } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { EmptyState } from '@/components/EmptyState'
+import { PageHeader } from '@/components/PageHeader'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
 import { Badge } from '@/components/ui/badge'
@@ -218,15 +220,18 @@ export function NoticesPage() {
 
   return (
     <div className="flex flex-col gap-3 p-4">
-      <div className="flex items-center justify-between">
-        <h1 className="text-xl font-semibold">{t('notices.title')}</h1>
-        {sections && sections.length > 0 && (
-          <ComposeNoticeDialog sectionIds={sections.map((s) => s.id)} />
-        )}
-      </div>
+      <PageHeader
+        title={t('notices.title')}
+        action={
+          sections && sections.length > 0 ? (
+            <ComposeNoticeDialog sectionIds={sections.map((s) => s.id)} />
+          ) : null
+        }
+      />
 
       {isLoading ? (
         <div className="flex flex-col gap-2">
+          <Skeleton className="h-24 w-full" />
           <Skeleton className="h-24 w-full" />
           <Skeleton className="h-24 w-full" />
         </div>
@@ -256,7 +261,7 @@ export function NoticesPage() {
           ))}
         </div>
       ) : (
-        <p className="text-sm text-muted-foreground">{t('notices.empty')}</p>
+        <EmptyState icon={Megaphone} title={t('notices.empty')} />
       )}
     </div>
   )

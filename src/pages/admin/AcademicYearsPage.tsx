@@ -4,8 +4,10 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
-import { Plus } from 'lucide-react'
+import { CalendarRange, Plus } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { EmptyState } from '@/components/EmptyState'
+import { PageHeader } from '@/components/PageHeader'
 import { Input } from '@/components/ui/input'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Badge } from '@/components/ui/badge'
@@ -55,8 +57,9 @@ export function AcademicYearsPage() {
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex items-center justify-between">
-        <h1 className="text-xl font-semibold">{t('academicYears.title')}</h1>
+      <PageHeader
+        title={t('academicYears.title')}
+        action={
         <Dialog open={open} onOpenChange={setOpen}>
           <DialogTrigger asChild>
             <Button type="button">
@@ -130,10 +133,12 @@ export function AcademicYearsPage() {
             </Form>
           </DialogContent>
         </Dialog>
-      </div>
+        }
+      />
 
       {isLoading ? (
         <div className="flex flex-col gap-2">
+          <Skeleton className="h-10 w-full" />
           <Skeleton className="h-10 w-full" />
           <Skeleton className="h-10 w-full" />
         </div>
@@ -163,7 +168,7 @@ export function AcademicYearsPage() {
           </Table>
         </div>
       ) : (
-        <p className="text-sm text-muted-foreground">{t('academicYears.empty')}</p>
+        <EmptyState icon={CalendarRange} title={t('academicYears.empty')} />
       )}
     </div>
   )

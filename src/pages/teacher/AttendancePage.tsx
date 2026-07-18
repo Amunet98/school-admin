@@ -1,9 +1,11 @@
 import { useEffect, useMemo, useState } from 'react'
-import { useParams, Link } from 'react-router-dom'
+import { useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
-import { ArrowLeft } from 'lucide-react'
+import { ClipboardList } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { EmptyState } from '@/components/EmptyState'
+import { PageHeader } from '@/components/PageHeader'
 import { Input } from '@/components/ui/input'
 import { Skeleton } from '@/components/ui/skeleton'
 import { cn } from '@/lib/utils'
@@ -93,14 +95,7 @@ export function AttendancePage() {
 
   return (
     <div className="flex flex-col gap-3 p-4 pb-24">
-      <div className="flex items-center gap-2">
-        <Button asChild variant="ghost" size="icon">
-          <Link to="/teach/sections">
-            <ArrowLeft className="size-4" />
-          </Link>
-        </Button>
-        <h1 className="text-xl font-semibold">{t('attendance.title')}</h1>
-      </div>
+      <PageHeader title={t('attendance.title')} backTo="/teach/sections" />
 
       <div className="flex items-center gap-2">
         <Input
@@ -163,7 +158,7 @@ export function AttendancePage() {
           </ul>
         </>
       ) : (
-        <p className="text-sm text-muted-foreground">{t('attendance.noStudents')}</p>
+        <EmptyState icon={ClipboardList} title={t('attendance.noStudents')} />
       )}
 
       {roster.data && roster.data.students.length > 0 ? (

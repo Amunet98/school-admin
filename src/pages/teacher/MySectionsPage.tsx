@@ -1,6 +1,8 @@
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
-import { ChevronRight } from 'lucide-react'
+import { ChevronRight, ClipboardList } from 'lucide-react'
+import { EmptyState } from '@/components/EmptyState'
+import { PageHeader } from '@/components/PageHeader'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Card, CardContent } from '@/components/ui/card'
 import { useMySections } from '@/api/attendance'
@@ -11,10 +13,11 @@ export function MySectionsPage() {
 
   return (
     <div className="flex flex-col gap-3 p-4">
-      <h1 className="text-xl font-semibold">{t('mySections.title')}</h1>
+      <PageHeader title={t('mySections.title')} />
 
       {isLoading ? (
         <div className="flex flex-col gap-2">
+          <Skeleton className="h-16 w-full" />
           <Skeleton className="h-16 w-full" />
           <Skeleton className="h-16 w-full" />
         </div>
@@ -37,7 +40,7 @@ export function MySectionsPage() {
           ))}
         </div>
       ) : (
-        <p className="text-sm text-muted-foreground">{t('mySections.empty')}</p>
+        <EmptyState icon={ClipboardList} title={t('mySections.empty')} />
       )}
     </div>
   )

@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
+import { PageHeader } from '@/components/PageHeader'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { Badge } from '@/components/ui/badge'
@@ -54,8 +55,7 @@ export function PromotePage() {
 
   return (
     <div className="flex flex-col gap-4">
-      <h1 className="text-xl font-semibold">{t('promote.title')}</h1>
-      <p className="text-sm text-muted-foreground">{t('promote.description')}</p>
+      <PageHeader title={t('promote.title')} description={t('promote.description')} />
 
       <div className="grid gap-3 sm:max-w-2xl sm:grid-cols-3">
         <div>

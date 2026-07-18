@@ -1,7 +1,8 @@
 import { useTranslation } from 'react-i18next'
-import { useParams, Link } from 'react-router-dom'
-import { ArrowLeft, Pencil } from 'lucide-react'
+import { useParams } from 'react-router-dom'
+import { Pencil } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { PageHeader } from '@/components/PageHeader'
 import { Badge } from '@/components/ui/badge'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
@@ -25,24 +26,22 @@ export function StudentDetailPage() {
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex items-center gap-2">
-        <Button asChild variant="ghost" size="icon">
-          <Link to="/admin/students">
-            <ArrowLeft className="size-4" />
-          </Link>
-        </Button>
-        <h1 className="flex-1 text-xl font-semibold">{student.fullName}</h1>
-        <StudentFormDialog
-          mode="edit"
-          student={student}
-          trigger={
-            <Button type="button" variant="outline" size="sm">
-              <Pencil className="size-3.5" />
-              {tCommon('actions.edit')}
-            </Button>
-          }
-        />
-      </div>
+      <PageHeader
+        title={student.fullName}
+        backTo="/admin/students"
+        action={
+          <StudentFormDialog
+            mode="edit"
+            student={student}
+            trigger={
+              <Button type="button" variant="outline" size="sm">
+                <Pencil className="size-3.5" />
+                {tCommon('actions.edit')}
+              </Button>
+            }
+          />
+        }
+      />
 
       <Card>
         <CardHeader>

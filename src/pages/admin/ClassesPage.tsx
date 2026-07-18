@@ -4,8 +4,10 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
-import { Plus } from 'lucide-react'
+import { LayoutList, Plus } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { EmptyState } from '@/components/EmptyState'
+import { PageHeader } from '@/components/PageHeader'
 import { Input } from '@/components/ui/input'
 import { Badge } from '@/components/ui/badge'
 import { Skeleton } from '@/components/ui/skeleton'
@@ -213,13 +215,11 @@ export function ClassesPage() {
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex items-center justify-between">
-        <h1 className="text-xl font-semibold">{t('classes.title')}</h1>
-        <NewClassDialog />
-      </div>
+      <PageHeader title={t('classes.title')} action={<NewClassDialog />} />
 
       {classesLoading ? (
         <div className="flex flex-col gap-2">
+          <Skeleton className="h-24 w-full" />
           <Skeleton className="h-24 w-full" />
           <Skeleton className="h-24 w-full" />
         </div>
@@ -248,7 +248,7 @@ export function ClassesPage() {
                       ))}
                     </div>
                   ) : (
-                    <p className="text-sm text-muted-foreground">{t('classes.empty')}</p>
+                    <EmptyState icon={LayoutList} title={t('classes.empty')} />
                   )}
                 </CardContent>
               </Card>
@@ -256,7 +256,7 @@ export function ClassesPage() {
           })}
         </div>
       ) : (
-        <p className="text-sm text-muted-foreground">{t('classes.empty')}</p>
+        <EmptyState icon={LayoutList} title={t('classes.empty')} />
       )}
     </div>
   )

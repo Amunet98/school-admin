@@ -4,8 +4,10 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
-import { Plus } from 'lucide-react'
+import { Plus, UserCog } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { EmptyState } from '@/components/EmptyState'
+import { PageHeader } from '@/components/PageHeader'
 import { Input } from '@/components/ui/input'
 import { Skeleton } from '@/components/ui/skeleton'
 import {
@@ -56,8 +58,9 @@ export function TeachersPage() {
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex items-center justify-between">
-        <h1 className="text-xl font-semibold">{t('teachers.title')}</h1>
+      <PageHeader
+        title={t('teachers.title')}
+        action={
         <Dialog open={open} onOpenChange={setOpen}>
           <DialogTrigger asChild>
             <Button type="button">
@@ -120,10 +123,12 @@ export function TeachersPage() {
             </Form>
           </DialogContent>
         </Dialog>
-      </div>
+        }
+      />
 
       {isLoading ? (
         <div className="flex flex-col gap-2">
+          <Skeleton className="h-10 w-full" />
           <Skeleton className="h-10 w-full" />
           <Skeleton className="h-10 w-full" />
         </div>
@@ -147,7 +152,7 @@ export function TeachersPage() {
           </Table>
         </div>
       ) : (
-        <p className="text-sm text-muted-foreground">{t('teachers.empty')}</p>
+        <EmptyState icon={UserCog} title={t('teachers.empty')} />
       )}
     </div>
   )

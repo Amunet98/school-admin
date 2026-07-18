@@ -1,8 +1,10 @@
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
-import { Plus, Search } from 'lucide-react'
+import { Plus, Search, Users } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { EmptyState } from '@/components/EmptyState'
+import { PageHeader } from '@/components/PageHeader'
 import { Input } from '@/components/ui/input'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
@@ -38,18 +40,20 @@ export function StudentsPage() {
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex items-center justify-between">
-        <h1 className="text-xl font-semibold">{t('students.title')}</h1>
-        <StudentFormDialog
-          mode="create"
-          trigger={
-            <Button type="button">
-              <Plus className="size-4" />
-              {t('students.createButton')}
-            </Button>
-          }
-        />
-      </div>
+      <PageHeader
+        title={t('students.title')}
+        action={
+          <StudentFormDialog
+            mode="create"
+            trigger={
+              <Button type="button">
+                <Plus className="size-4" />
+                {t('students.createButton')}
+              </Button>
+            }
+          />
+        }
+      />
 
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
         <div className="relative flex-1">
@@ -118,7 +122,21 @@ export function StudentsPage() {
           </Table>
         </div>
       ) : (
-        <p className="text-sm text-muted-foreground">{t('students.empty')}</p>
+        <EmptyState
+          icon={Users}
+          title={t('students.empty')}
+          action={
+            <StudentFormDialog
+              mode="create"
+              trigger={
+                <Button type="button" variant="outline">
+                  <Plus className="size-4" />
+                  {t('students.createButton')}
+                </Button>
+              }
+            />
+          }
+        />
       )}
     </div>
   )
