@@ -4,6 +4,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { useTranslation } from 'react-i18next'
 import { Navigate } from 'react-router-dom'
+import { GraduationCap } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
@@ -55,11 +56,35 @@ export function LoginPage() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center gap-4 p-4">
-      <div className="absolute right-4 top-4 flex items-center gap-2">
-        <LanguageToggle />
-        <ThemeToggle />
+    <div className="grid min-h-screen grid-rows-[auto_1fr] lg:grid-cols-2 lg:grid-rows-1">
+      <div className="relative overflow-hidden bg-linear-to-br from-brand to-primary dark:from-brand/40 dark:to-background">
+        <div
+          aria-hidden
+          className="absolute -top-24 -right-24 size-72 rounded-full bg-primary-foreground/10 blur-3xl dark:bg-foreground/5"
+        />
+        <div
+          aria-hidden
+          className="absolute -bottom-32 -left-16 size-80 rounded-full bg-primary-foreground/10 blur-3xl dark:bg-foreground/5"
+        />
+        <div className="relative flex h-full flex-col justify-center gap-4 p-6 py-10 lg:p-16">
+          <div className="flex size-12 items-center justify-center rounded-xl bg-primary-foreground/15 text-primary-foreground dark:bg-foreground/10 dark:text-foreground">
+            <GraduationCap className="size-7" />
+          </div>
+          <h1 className="text-3xl font-semibold text-primary-foreground dark:text-foreground">
+            {tCommon('appName')}
+          </h1>
+          <p className="max-w-xs text-sm text-primary-foreground/85 dark:text-foreground/80">
+            {t('tagline')}
+          </p>
+          <div className="h-1 w-12 rounded-full bg-brand-amber" />
+        </div>
       </div>
+
+      <div className="relative flex flex-col items-center justify-center gap-4 p-4 py-12 lg:py-4">
+        <div className="absolute right-4 top-4 flex items-center gap-2">
+          <LanguageToggle />
+          <ThemeToggle />
+        </div>
       <Card className="w-full max-w-sm">
         <CardHeader>
           <CardTitle>{t('title')}</CardTitle>
@@ -108,6 +133,7 @@ export function LoginPage() {
           </Form>
         </CardContent>
       </Card>
+      </div>
     </div>
   )
 }
