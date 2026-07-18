@@ -177,6 +177,41 @@ export interface PromoteResult {
   skipped: { student_id: string; reason: string }[]
 }
 
+// ---- Notices ----
+
+export type NoticeAudience = 'school' | 'class' | 'section'
+
+export interface Notice {
+  id: string
+  schoolId: string
+  title: string
+  body: string
+  audience: NoticeAudience
+  sectionId: string | null
+  classId: string | null
+  sendSms: boolean
+  createdBy: string
+  createdAt: string
+  class?: SchoolClass | null
+  section?: Section | null
+}
+
+export interface CreateNoticeInput {
+  title: string
+  body: string
+  audience: NoticeAudience
+  class_id?: number
+  section_id?: number
+  send_sms?: boolean
+}
+
+export interface CreateTeacherNoticeInput {
+  title: string
+  body: string
+  section_id: number
+  send_sms?: boolean
+}
+
 // ---- Attendance ----
 
 export interface AttendanceRosterStudent {
