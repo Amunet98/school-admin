@@ -16,8 +16,8 @@ export default defineConfig({
         name: 'School Staff',
         short_name: 'School Staff',
         description: 'Staff tool for attendance and school administration',
-        theme_color: '#0f172a',
-        background_color: '#ffffff',
+        theme_color: '#F7FDFC',
+        background_color: '#F7FDFC',
         display: 'standalone',
         start_url: '/',
         icons: [
