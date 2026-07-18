@@ -118,5 +118,28 @@
     "skippedReason": "Already enrolled in target academic year",
     "selectSectionFirst": "Select a source section to see its roster",
     "previewRoster": "Roster to promote ({{count}})"
+  },
+  "notices": {
+    "title": "Notices",
+    "createButton": "New notice",
+    "empty": "No notices yet. Create one to get started.",
+    "smsBadge": "SMS sent",
+    "audience": {
+      "school": "Whole school",
+      "class": "Class",
+      "section": "Section"
+    },
+    "dialog": {
+      "title": "New notice",
+      "noticeTitle": "Title",
+      "body": "Body",
+      "audience": "Audience",
+      "selectClass": "Select class",
+      "selectSection": "Select section",
+      "sendSms": "Also send an SMS to guardians",
+      "smsWarningTitle": "This will send an SMS",
+      "smsWarning": "This sends an SMS to every targeted guardian and may incur cost. Click again to confirm.",
+      "confirmSend": "Confirm & send"
+    }
   }
 }

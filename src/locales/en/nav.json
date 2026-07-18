@@ -5,11 +5,13 @@
     "teachers": "Teachers",
     "students": "Students",
     "import": "Import CSV",
-    "promote": "Promote Students"
+    "promote": "Promote Students",
+    "notices": "Notices"
   },
   "teacher": {
     "mySections": "My Sections",
-    "attendance": "Attendance"
+    "attendance": "Attendance",
+    "notices": "Notices"
   },
   "noAccess": {
     "title": "No access yet",

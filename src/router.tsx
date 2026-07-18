@@ -11,6 +11,7 @@ import { StudentsPage } from '@/pages/admin/StudentsPage'
 import { StudentDetailPage } from '@/pages/admin/StudentDetailPage'
 import { ImportPage } from '@/pages/admin/ImportPage'
 import { PromotePage } from '@/pages/admin/PromotePage'
+import { NoticesPage as AdminNoticesPage } from '@/pages/admin/NoticesPage'
 import { MySectionsPage } from '@/pages/teacher/MySectionsPage'
 import { AttendancePage } from '@/pages/teacher/AttendancePage'
 import { useAuth } from '@/auth/AuthProvider'
@@ -46,6 +47,7 @@ export function AppRouter() {
         <Route path="students/:id" element={<StudentDetailPage />} />
         <Route path="import" element={<ImportPage />} />
         <Route path="promote" element={<PromotePage />} />
+        <Route path="notices" element={<AdminNoticesPage />} />
       </Route>
 
       <Route

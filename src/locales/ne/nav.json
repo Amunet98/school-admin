@@ -5,11 +5,13 @@
     "teachers": "शिक्षकहरू",
     "students": "विद्यार्थीहरू",
     "import": "CSV आयात",
-    "promote": "कक्षा उकास्नुहोस्"
+    "promote": "कक्षा उकास्नुहोस्",
+    "notices": "सूचनाहरू"
   },
   "teacher": {
     "mySections": "मेरो सेक्सनहरू",
-    "attendance": "हाजिरी"
+    "attendance": "हाजिरी",
+    "notices": "सूचनाहरू"
   },
   "noAccess": {
     "title": "अहिलेसम्म पहुँच छैन",

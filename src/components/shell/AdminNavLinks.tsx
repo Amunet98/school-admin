@@ -1,6 +1,6 @@
 import { NavLink } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { CalendarRange, GraduationCap, LayoutList, Upload, UserCog, Users } from 'lucide-react'
+import { CalendarRange, GraduationCap, LayoutList, Megaphone, Upload, UserCog, Users } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 const items = [
@@ -10,6 +10,7 @@ const items = [
   { to: '/admin/students', icon: Users, key: 'students' },
   { to: '/admin/import', icon: Upload, key: 'import' },
   { to: '/admin/promote', icon: GraduationCap, key: 'promote' },
+  { to: '/admin/notices', icon: Megaphone, key: 'notices' },
 ] as const
 
 export function AdminNavLinks({ onNavigate }: { onNavigate?: () => void }) {
