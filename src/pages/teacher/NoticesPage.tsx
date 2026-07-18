@@ -1,0 +1,263 @@
+import { useEffect, useState } from 'react'
+import { useForm } from 'react-hook-form'
+import { zodResolver } from '@hookform/resolvers/zod'
+import { z } from 'zod'
+import { useTranslation } from 'react-i18next'
+import { toast } from 'sonner'
+import { MessageSquareText, Plus } from 'lucide-react'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { Textarea } from '@/components/ui/textarea'
+import { Badge } from '@/components/ui/badge'
+import { Checkbox } from '@/components/ui/checkbox'
+import { Skeleton } from '@/components/ui/skeleton'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
+import {
+  Dialog,
+  DialogContent,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from '@/components/ui/dialog'
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
+import { useMySections } from '@/api/attendance'
+import { useCreateMyNotice, useMyNotices } from '@/api/notices'
+import { ApiError } from '@/api/client'
+import type { Notice } from '@/api/types'
+import { adToBsShort } from '@/lib/bs-date'
+
+function ComposeNoticeDialog({ sectionIds }: { sectionIds: string[] }) {
+  const { t } = useTranslation('teacher')
+  const { t: tCommon } = useTranslation('common')
+  const { data: sections } = useMySections()
+  const createMyNotice = useCreateMyNotice()
+  const [open, setOpen] = useState(false)
+  const [confirmingSms, setConfirmingSms] = useState(false)
+
+  const schema = z.object({
+    title: z.string().min(1, tCommon('validation.required')).max(200),
+    body: z.string().min(1, tCommon('validation.required')),
+    section_id: z.string().min(1, tCommon('validation.required')),
+    send_sms: z.boolean(),
+  })
+
+  const form = useForm<z.infer<typeof schema>>({
+    resolver: zodResolver(schema),
+    defaultValues: {
+      title: '',
+      body: '',
+      section_id: sectionIds.length === 1 ? (sectionIds[0] ?? '') : '',
+      send_sms: false,
+    },
+  })
+
+  const sendSms = form.watch('send_sms')
+
+  useEffect(() => {
+    if (sectionIds.length === 1) form.setValue('section_id', sectionIds[0] ?? '')
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [sectionIds.join(',')])
+
+  function resetAndClose() {
+    form.reset({
+      title: '',
+      body: '',
+      section_id: sectionIds.length === 1 ? (sectionIds[0] ?? '') : '',
+      send_sms: false,
+    })
+    setConfirmingSms(false)
+    setOpen(false)
+  }
+
+  async function onSubmit(values: z.infer<typeof schema>) {
+    if (values.send_sms && !confirmingSms) {
+      setConfirmingSms(true)
+      return
+    }
+
+    try {
+      await createMyNotice.mutateAsync({
+        title: values.title,
+        body: values.body,
+        section_id: Number(values.section_id),
+        send_sms: values.send_sms,
+      })
+      toast.success(tCommon('status.success'))
+      resetAndClose()
+    } catch (err) {
+      toast.error(err instanceof ApiError ? err.message : tCommon('status.error'))
+    }
+  }
+
+  return (
+    <Dialog
+      open={open}
+      onOpenChange={(next) => {
+        if (!next) resetAndClose()
+        else setOpen(true)
+      }}
+    >
+      <DialogTrigger asChild>
+        <Button type="button">
+          <Plus className="size-4" />
+          {t('notices.createButton')}
+        </Button>
+      </DialogTrigger>
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>{t('notices.dialog.title')}</DialogTitle>
+        </DialogHeader>
+        <Form {...form}>
+          <form onSubmit={(e) => void form.handleSubmit(onSubmit)(e)} className="flex flex-col gap-4">
+            {sectionIds.length > 1 && (
+              <FormField
+                control={form.control}
+                name="section_id"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>{t('notices.dialog.selectSection')}</FormLabel>
+                    <Select value={field.value} onValueChange={field.onChange}>
+                      <FormControl>
+                        <SelectTrigger className="w-full">
+                          <SelectValue placeholder={t('notices.dialog.selectSection')} />
+                        </SelectTrigger>
+                      </FormControl>
+                      <SelectContent>
+                        {sections?.map((section) => (
+                          <SelectItem key={section.id} value={section.id}>
+                            {section.class?.name} — {section.name}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            )}
+            <FormField
+              control={form.control}
+              name="title"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>{t('notices.dialog.noticeTitle')}</FormLabel>
+                  <FormControl>
+                    <Input {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            <FormField
+              control={form.control}
+              name="body"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>{t('notices.dialog.body')}</FormLabel>
+                  <FormControl>
+                    <Textarea {...field} rows={4} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            <FormField
+              control={form.control}
+              name="send_sms"
+              render={({ field }) => (
+                <FormItem className="flex flex-row items-center gap-2">
+                  <FormControl>
+                    <Checkbox
+                      checked={field.value}
+                      onCheckedChange={(checked) => {
+                        field.onChange(checked === true)
+                        setConfirmingSms(false)
+                      }}
+                    />
+                  </FormControl>
+                  <FormLabel className="font-normal">{t('notices.dialog.sendSms')}</FormLabel>
+                </FormItem>
+              )}
+            />
+            {sendSms && confirmingSms && (
+              <Alert variant="destructive">
+                <AlertTitle>{t('notices.dialog.smsWarningTitle')}</AlertTitle>
+                <AlertDescription>{t('notices.dialog.smsWarning')}</AlertDescription>
+              </Alert>
+            )}
+            <DialogFooter>
+              <Button type="submit" disabled={form.formState.isSubmitting}>
+                {form.formState.isSubmitting
+                  ? tCommon('status.saving')
+                  : sendSms && confirmingSms
+                    ? t('notices.dialog.confirmSend')
+                    : tCommon('actions.create')}
+              </Button>
+            </DialogFooter>
+          </form>
+        </Form>
+      </DialogContent>
+    </Dialog>
+  )
+}
+
+function sourceLabel(notice: Notice, t: (key: string) => string): string {
+  if (notice.audience === 'school') return t('notices.audience.school')
+  if (notice.audience === 'class') return notice.class?.name ?? t('notices.audience.class')
+  return notice.section ? `${notice.section.class?.name} — ${notice.section.name}` : t('notices.audience.section')
+}
+
+export function NoticesPage() {
+  const { t, i18n } = useTranslation('teacher')
+  const { data: notices, isLoading } = useMyNotices()
+  const { data: sections } = useMySections()
+  const locale = i18n.language === 'en' ? 'en' : 'ne'
+
+  return (
+    <div className="flex flex-col gap-3 p-4">
+      <div className="flex items-center justify-between">
+        <h1 className="text-xl font-semibold">{t('notices.title')}</h1>
+        {sections && sections.length > 0 && (
+          <ComposeNoticeDialog sectionIds={sections.map((s) => s.id)} />
+        )}
+      </div>
+
+      {isLoading ? (
+        <div className="flex flex-col gap-2">
+          <Skeleton className="h-24 w-full" />
+          <Skeleton className="h-24 w-full" />
+        </div>
+      ) : notices && notices.length > 0 ? (
+        <div className="flex flex-col gap-3">
+          {notices.map((notice) => (
+            <Card key={notice.id}>
+              <CardHeader className="flex flex-row items-start justify-between gap-2">
+                <CardTitle className="text-base">{notice.title}</CardTitle>
+                <div className="flex shrink-0 flex-wrap items-center justify-end gap-1.5">
+                  <Badge variant="secondary">{sourceLabel(notice, t)}</Badge>
+                  {notice.sendSms && (
+                    <Badge variant="outline" className="gap-1">
+                      <MessageSquareText className="size-3" />
+                      {t('notices.smsBadge')}
+                    </Badge>
+                  )}
+                </div>
+              </CardHeader>
+              <CardContent className="flex flex-col gap-1.5">
+                <p className="text-sm whitespace-pre-wrap">{notice.body}</p>
+                <p className="text-xs text-muted-foreground">
+                  {adToBsShort(notice.createdAt.slice(0, 10), locale)}
+                </p>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      ) : (
+        <p className="text-sm text-muted-foreground">{t('notices.empty')}</p>
+      )}
+    </div>
+  )
+}

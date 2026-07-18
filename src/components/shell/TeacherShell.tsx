@@ -1,6 +1,6 @@
 import { Outlet, NavLink } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { ClipboardList } from 'lucide-react'
+import { ClipboardList, Megaphone } from 'lucide-react'
 import { Header } from './Header'
 import { cn } from '@/lib/utils'
 
@@ -25,6 +25,18 @@ export function TeacherShell() {
         >
           <ClipboardList className="size-5" />
           {t('teacher.mySections')}
+        </NavLink>
+        <NavLink
+          to="/teach/notices"
+          className={({ isActive }) =>
+            cn(
+              'flex flex-1 flex-col items-center justify-center gap-0.5 text-xs font-medium',
+              isActive ? 'text-primary' : 'text-muted-foreground'
+            )
+          }
+        >
+          <Megaphone className="size-5" />
+          {t('teacher.notices')}
         </NavLink>
       </nav>
     </div>

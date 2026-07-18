@@ -23,5 +23,26 @@
     "rollNo": "Roll",
     "noStudents": "No students in this section",
     "editingPastDate": "Editing a past date — changes will overwrite the existing record."
+  },
+  "notices": {
+    "title": "Notices",
+    "createButton": "New notice",
+    "empty": "No notices yet.",
+    "smsBadge": "SMS sent",
+    "audience": {
+      "school": "Whole school",
+      "class": "Class",
+      "section": "Section"
+    },
+    "dialog": {
+      "title": "New notice",
+      "noticeTitle": "Title",
+      "body": "Body",
+      "selectSection": "Section",
+      "sendSms": "Also send an SMS to guardians",
+      "smsWarningTitle": "This will send an SMS",
+      "smsWarning": "This sends an SMS to every targeted guardian and may incur cost. Tap again to confirm.",
+      "confirmSend": "Confirm & send"
+    }
   }
 }

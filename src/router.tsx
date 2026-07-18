@@ -14,6 +14,7 @@ import { PromotePage } from '@/pages/admin/PromotePage'
 import { NoticesPage as AdminNoticesPage } from '@/pages/admin/NoticesPage'
 import { MySectionsPage } from '@/pages/teacher/MySectionsPage'
 import { AttendancePage } from '@/pages/teacher/AttendancePage'
+import { NoticesPage as TeacherNoticesPage } from '@/pages/teacher/NoticesPage'
 import { useAuth } from '@/auth/AuthProvider'
 
 function HomeRedirect() {
@@ -61,6 +62,7 @@ export function AppRouter() {
         <Route index element={<Navigate to="sections" replace />} />
         <Route path="sections" element={<MySectionsPage />} />
         <Route path="sections/:id/attendance" element={<AttendancePage />} />
+        <Route path="notices" element={<TeacherNoticesPage />} />
       </Route>
 
       <Route path="*" element={<Navigate to="/" replace />} />
