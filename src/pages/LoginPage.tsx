@@ -9,6 +9,7 @@ import { Input } from '@/components/ui/input'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form'
 import { LanguageToggle } from '@/components/shell/LanguageToggle'
+import { ThemeToggle } from '@/components/shell/ThemeToggle'
 import { useAuth } from '@/auth/AuthProvider'
 import { ApiError } from '@/api/client'
 
@@ -55,8 +56,9 @@ export function LoginPage() {
 
   return (
     <div className="flex min-h-screen flex-col items-center justify-center gap-4 p-4">
-      <div className="absolute right-4 top-4">
+      <div className="absolute right-4 top-4 flex items-center gap-2">
         <LanguageToggle />
+        <ThemeToggle />
       </div>
       <Card className="w-full max-w-sm">
         <CardHeader>

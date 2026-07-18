@@ -39,6 +39,12 @@
     "dob": "Date of birth"
   },
   "language": "Language",
+  "theme": {
+    "label": "Theme",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
+  },
   "logout": "Log out",
   "validation": {
     "required": "This field is required",
