@@ -25,9 +25,9 @@ export function AdminNavLinks({ onNavigate }: { onNavigate?: () => void }) {
           onClick={onNavigate}
           className={({ isActive }) =>
             cn(
-              'flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium transition-colors',
+              'relative flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium transition-colors duration-200',
               isActive
-                ? 'bg-primary text-primary-foreground'
+                ? 'bg-primary/10 text-primary before:absolute before:inset-y-1.5 before:left-0 before:w-[3px] before:rounded-full before:bg-primary'
                 : 'text-muted-foreground hover:bg-muted hover:text-foreground'
             )
           }

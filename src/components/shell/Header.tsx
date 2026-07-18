@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { LogOut, Menu } from 'lucide-react'
+import { GraduationCap, LogOut, Menu } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { LanguageToggle } from './LanguageToggle'
 import { ThemeToggle } from './ThemeToggle'
@@ -21,12 +21,15 @@ export function Header({ onMenuClick }: HeaderProps) {
           variant="ghost"
           size="icon"
           className="md:hidden"
-          aria-label="Menu"
+          aria-label={t('menu')}
           onClick={onMenuClick}
         >
           <Menu className="size-5" />
         </Button>
       ) : null}
+      <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+        <GraduationCap className="size-5" />
+      </span>
       <span className="truncate text-base font-semibold">{t('appName')}</span>
       <div className="ml-auto flex items-center gap-2">
         <LanguageToggle />

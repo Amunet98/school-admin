@@ -39,6 +39,7 @@
     "dob": "Date of birth"
   },
   "language": "Language",
+  "menu": "Menu",
   "theme": {
     "label": "Theme",
     "light": "Light",

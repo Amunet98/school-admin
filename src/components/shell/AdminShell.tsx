@@ -13,7 +13,7 @@ export function AdminShell() {
     <div className="flex min-h-screen flex-col">
       <Header onMenuClick={() => setMobileNavOpen(true)} />
       <div className="flex flex-1">
-        <aside className="hidden w-56 shrink-0 border-r md:block">
+        <aside className="hidden w-56 shrink-0 border-r bg-sidebar md:block">
           <AdminNavLinks />
         </aside>
         <Sheet open={mobileNavOpen} onOpenChange={setMobileNavOpen}>
