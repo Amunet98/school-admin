@@ -20,10 +20,10 @@ function nextStatus(current: AttendanceStatus): AttendanceStatus {
 }
 
 const STATUS_STYLES: Record<AttendanceStatus, string> = {
-  present: 'bg-emerald-100 text-emerald-800 border-emerald-300 dark:bg-emerald-950 dark:text-emerald-300 dark:border-emerald-800',
-  absent: 'bg-red-100 text-red-800 border-red-300 dark:bg-red-950 dark:text-red-300 dark:border-red-800',
-  late: 'bg-amber-100 text-amber-800 border-amber-300 dark:bg-amber-950 dark:text-amber-300 dark:border-amber-800',
-  leave: 'bg-blue-100 text-blue-800 border-blue-300 dark:bg-blue-950 dark:text-blue-300 dark:border-blue-800',
+  present: 'border-success/40 bg-success/10 text-success dark:bg-success/15',
+  absent: 'border-destructive/40 bg-destructive/10 text-destructive dark:bg-destructive/15',
+  late: 'border-warning/40 bg-warning/10 text-warning dark:bg-warning/15',
+  leave: 'border-info/40 bg-info/10 text-info dark:bg-info/15',
 }
 
 export function AttendancePage() {
@@ -114,7 +114,7 @@ export function AttendancePage() {
       </div>
 
       {isPastDate ? (
-        <p className="rounded-md bg-amber-50 px-3 py-2 text-xs text-amber-800 dark:bg-amber-950 dark:text-amber-300">
+        <p className="rounded-md border border-warning/30 bg-warning/10 px-3 py-2 text-xs text-warning">
           {t('attendance.editingPastDate')}
         </p>
       ) : null}
@@ -141,7 +141,7 @@ export function AttendancePage() {
                     type="button"
                     onClick={() => cycle(student.enrollment_id)}
                     className={cn(
-                      'flex w-full items-center justify-between gap-3 rounded-lg border p-3 text-left transition-colors',
+                      'flex min-h-14 w-full cursor-pointer items-center justify-between gap-3 rounded-lg border p-3 text-left transition-colors duration-200',
                       STATUS_STYLES[status]
                     )}
                   >
@@ -151,9 +151,9 @@ export function AttendancePage() {
                           {t('attendance.rollNo')} {student.roll_no}
                         </span>
                       ) : null}
-                      <span className="font-medium">{student.full_name}</span>
+                      <span className="font-medium text-foreground">{student.full_name}</span>
                     </span>
-                    <span className="rounded-full bg-white/60 px-2.5 py-1 text-xs font-semibold uppercase dark:bg-black/20">
+                    <span className="rounded-full bg-background/70 px-2.5 py-1 text-xs font-semibold uppercase">
                       {t(`attendance.${status}`)}
                     </span>
                   </button>
@@ -167,7 +167,7 @@ export function AttendancePage() {
       )}
 
       {roster.data && roster.data.students.length > 0 ? (
-        <div className="fixed inset-x-0 bottom-14 z-10 flex items-center justify-between gap-3 border-t bg-background px-4 py-3">
+        <div className="fixed inset-x-0 bottom-16 z-10 flex items-center justify-between gap-3 border-t bg-background px-4 py-3">
           <span className="text-sm font-medium">
             {absentCount > 0
               ? t('attendance.absentCount', { count: absentCount })
