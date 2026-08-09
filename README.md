@@ -1,5 +1,12 @@
 # School Admin
 
+[![React](https://img.shields.io/badge/React-19-61dafb?logo=react&logoColor=white)](https://react.dev)
+[![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
+[![Vite](https://img.shields.io/badge/Vite-646cff?logo=vite&logoColor=white)](https://vite.dev)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind-4-06b6d4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
+[![PWA](https://img.shields.io/badge/PWA-installable-5a0fc8)](https://web.dev/progressive-web-apps/)
+[![i18n](https://img.shields.io/badge/i18n-ne%20%2F%20en-0ea5e9)](https://www.i18next.com)
+
 Staff-facing web app for [`school-backend`](https://github.com/Amunet98/school-backend)
 — a multi-tenant school-management API for Nepali schools. Covers school-admin
 CRUD (academic years, classes, sections, teachers, students) and a mobile-first
@@ -86,3 +93,7 @@ See [`CLAUDE.md`](./CLAUDE.md) for fuller implementation notes and
   pagination or search yet. Fine at pilot-scale rosters.
 - Promote has no server-side dry-run — the preview step shows the source
   section's current active roster before a one-shot confirm.
+
+---
+
+More of my work: **[bimeshpoudel.com.np](https://www.bimeshpoudel.com.np)**
