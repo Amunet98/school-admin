@@ -54,8 +54,9 @@ LTR — `document.dir` never changes, only `document.lang`.
 refresh token in `localStorage`), single-flight refresh-and-retry on 401.
 One file per backend module: `auth.ts`, `academics.ts` (academic years,
 classes, sections, teachers), `students.ts` (CRUD, CSV import, promote),
-`attendance.ts`. Types in `src/api/types.ts` are hand-written to mirror the
-backend DTOs/responses — keep them in sync if `school-backend` changes.
+`attendance.ts`, `notices.ts`. Types in `src/api/types.ts` are hand-written
+to mirror the backend DTOs/responses — keep them in sync if `school-backend`
+changes.
 
 All backend IDs are `BigInt`-as-string on the wire — every `id`/`*_id` field
 is typed `string` here, not `number`.

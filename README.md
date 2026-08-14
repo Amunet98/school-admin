@@ -9,8 +9,9 @@
 
 Staff-facing web app for [`school-backend`](https://github.com/Amunet98/school-backend)
 — a multi-tenant school-management API for Nepali schools. Covers school-admin
-CRUD (academic years, classes, sections, teachers, students) and a mobile-first
-attendance flow for class teachers.
+CRUD (academic years, classes, sections, teachers, students), a mobile-first
+attendance flow for class teachers, and notices (school-wide for admins,
+own-section for teachers).
 
 Nepali (`ne`) is the default language, with an English toggle. Installable as a
 PWA. Light and dark themes.
