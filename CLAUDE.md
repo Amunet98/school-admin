@@ -78,13 +78,29 @@ Unauthenticated `/` redirects to `/welcome` (`WelcomePage.tsx`) — a
 minimal role-picker (School Admin / Teacher / Guardian cards) rather than
 dropping straight into the credentials form. Each card links to
 `/login?role=<role>`; `LoginPage` reads that param to tailor its heading
-and, on successful login, prefers landing on that role's home *if the
-account actually holds it* (`src/lib/role-home.ts#resolveHome`) — falling
-back silently to the admin > teacher > guardian priority order otherwise.
-`resolveHome` and its `ROLE_HOME` map are the single source of truth for
-role → landing route; `HomeRedirect` (`router.tsx`), `LoginPage`, and
-`RoleSwitcher` all call into it rather than each hardcoding the priority
-order.
+and sends it to the backend as `role` on both `/auth/login` and
+`/auth/otp/verify`. The backend now *rejects* (403) a login where the
+account doesn't hold the picked role, rather than the frontend silently
+redirecting to a different one — `describeAuthError` in `LoginPage.tsx`
+turns that into an inline, localized "this account doesn't have X
+access" message via `common.roles.<role>.label`, distinct from the 401
+shown for a wrong password/code. `resolveHome` (`src/lib/role-home.ts`)
+only ever sees a role param the backend already confirmed the account
+holds (or no param at all, for a plain `/login` visit) — it's the single
+source of truth for role → landing route, and `HomeRedirect`
+(`router.tsx`), `LoginPage`, and `RoleSwitcher` all call into it rather
+than each hardcoding the admin > teacher > guardian priority order.
+
+The Guardian card's login screen additionally offers an SMS-code (OTP)
+tab alongside password, defaulting to OTP — guardian accounts created
+through student admission never get a password set (`students` module
+never touches `passwordHash`), so OTP is the only login path that
+actually works for a real guardian; password stays available as a
+secondary tab since the seed teacher+guardian account (and any staff
+member who's also a guardian) does have one. `OtpLoginForm` in
+`LoginPage.tsx` is a two-step flow (`POST /auth/otp/request` →
+`POST /auth/otp/verify`) built on `AuthProvider#loginWithOtp`, parallel
+to the existing `login`.
 
 A dual-role account (teacher **and** guardian, like the seed
 `9800000002` login) gets a `RoleSwitcher` dropdown in `Header` (only

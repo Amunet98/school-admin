@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react'
-import { login as loginRequest, type LoginInput } from '@/api/auth'
+import { login as loginRequest, verifyOtp as verifyOtpRequest, type LoginInput, type OtpVerifyInput } from '@/api/auth'
 import { getRefreshToken, refreshSession, registerUnauthorizedHandler, setTokens } from '@/api/client'
-import type { UserRole } from '@/api/types'
+import type { AuthTokens, UserRole } from '@/api/types'
 import { queryClient } from '@/lib/query-client'
 
 interface AuthContextValue {
@@ -10,6 +10,7 @@ interface AuthContextValue {
   /** True while the initial silent-refresh-on-load check is running. */
   isBootstrapping: boolean
   login: (input: LoginInput) => Promise<void>
+  loginWithOtp: (input: OtpVerifyInput) => Promise<void>
   logout: () => void
 }
 
@@ -51,17 +52,31 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   }, [])
 
-  const login = useCallback(async (input: LoginInput) => {
-    const tokens = await loginRequest(input)
+  const applyTokens = useCallback((tokens: AuthTokens) => {
     setTokens(tokens)
     setRoles(tokens.roles)
   }, [])
+
+  const login = useCallback(
+    async (input: LoginInput) => {
+      applyTokens(await loginRequest(input))
+    },
+    [applyTokens]
+  )
+
+  const loginWithOtp = useCallback(
+    async (input: OtpVerifyInput) => {
+      applyTokens(await verifyOtpRequest(input))
+    },
+    [applyTokens]
+  )
 
   const value: AuthContextValue = {
     roles,
     isAuthenticated: roles !== null,
     isBootstrapping,
     login,
+    loginWithOtp,
     logout,
   }
 
