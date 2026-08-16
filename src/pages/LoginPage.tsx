@@ -21,6 +21,12 @@ import type { UserRole } from '@/api/types'
 
 const KNOWN_ROLES: UserRole[] = ['school_admin', 'teacher', 'guardian']
 
+// The shared Input/Button defaults are sized for dense admin tables — too
+// small on this spacious, low-field-count front door. Scale up locally
+// here rather than in the shared components, which stay compact for lists.
+const FIELD_CLASS = 'h-12 text-base'
+const SUBMIT_CLASS = 'mt-2 h-12 w-full text-base font-medium'
+
 /** Shared between the password and OTP forms: 401 = bad credentials/code, 403 = right account, wrong role. */
 function describeAuthError(
   err: unknown,
@@ -72,13 +78,13 @@ function PasswordLoginForm({ intendedRole }: { intendedRole: UserRole | null }) 
 
   return (
     <Form {...form}>
-      <form onSubmit={(e) => void form.handleSubmit(onSubmit)(e)} className="flex flex-col gap-4">
+      <form onSubmit={(e) => void form.handleSubmit(onSubmit)(e)} className="flex flex-col gap-5">
         <FormField
           control={form.control}
           name="phone"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>{t('phone')}</FormLabel>
+              <FormLabel className="text-sm">{t('phone')}</FormLabel>
               <FormControl>
                 <Input
                   {...field}
@@ -86,6 +92,7 @@ function PasswordLoginForm({ intendedRole }: { intendedRole: UserRole | null }) 
                   inputMode="numeric"
                   autoComplete="tel"
                   placeholder={t('phonePlaceholder')}
+                  className={FIELD_CLASS}
                 />
               </FormControl>
               <FormMessage />
@@ -97,16 +104,16 @@ function PasswordLoginForm({ intendedRole }: { intendedRole: UserRole | null }) 
           name="password"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>{t('password')}</FormLabel>
+              <FormLabel className="text-sm">{t('password')}</FormLabel>
               <FormControl>
-                <Input {...field} type="password" autoComplete="current-password" />
+                <Input {...field} type="password" autoComplete="current-password" className={FIELD_CLASS} />
               </FormControl>
               <FormMessage />
             </FormItem>
           )}
         />
         {serverError ? <p className="text-sm text-destructive">{serverError}</p> : null}
-        <Button type="submit" disabled={form.formState.isSubmitting} className="mt-2 w-full">
+        <Button type="submit" disabled={form.formState.isSubmitting} className={SUBMIT_CLASS}>
           {form.formState.isSubmitting ? t('loggingIn') : t('submit')}
         </Button>
       </form>
@@ -191,14 +198,14 @@ function OtpLoginForm({ intendedRole }: { intendedRole: UserRole | null }) {
       <Form {...phoneForm}>
         <form
           onSubmit={(e) => void phoneForm.handleSubmit(onRequestCode)(e)}
-          className="flex flex-col gap-4"
+          className="flex flex-col gap-5"
         >
           <FormField
             control={phoneForm.control}
             name="phone"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t('phone')}</FormLabel>
+                <FormLabel className="text-sm">{t('phone')}</FormLabel>
                 <FormControl>
                   <Input
                     {...field}
@@ -206,6 +213,7 @@ function OtpLoginForm({ intendedRole }: { intendedRole: UserRole | null }) {
                     inputMode="numeric"
                     autoComplete="tel"
                     placeholder={t('phonePlaceholder')}
+                    className={FIELD_CLASS}
                   />
                 </FormControl>
                 <FormMessage />
@@ -213,7 +221,7 @@ function OtpLoginForm({ intendedRole }: { intendedRole: UserRole | null }) {
             )}
           />
           {serverError ? <p className="text-sm text-destructive">{serverError}</p> : null}
-          <Button type="submit" disabled={requesting} className="mt-2 w-full">
+          <Button type="submit" disabled={requesting} className={SUBMIT_CLASS}>
             {requesting ? t('otp.sending') : t('otp.sendCode')}
           </Button>
         </form>
@@ -223,23 +231,30 @@ function OtpLoginForm({ intendedRole }: { intendedRole: UserRole | null }) {
 
   return (
     <Form {...codeForm}>
-      <form onSubmit={(e) => void codeForm.handleSubmit(onVerifyCode)(e)} className="flex flex-col gap-4">
+      <form onSubmit={(e) => void codeForm.handleSubmit(onVerifyCode)(e)} className="flex flex-col gap-5">
         {notice ? <p className="text-sm text-muted-foreground">{notice}</p> : null}
         <FormField
           control={codeForm.control}
           name="code"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>{t('otp.code')}</FormLabel>
+              <FormLabel className="text-sm">{t('otp.code')}</FormLabel>
               <FormControl>
-                <Input {...field} type="text" inputMode="numeric" autoComplete="one-time-code" maxLength={6} />
+                <Input
+                  {...field}
+                  type="text"
+                  inputMode="numeric"
+                  autoComplete="one-time-code"
+                  maxLength={6}
+                  className={`${FIELD_CLASS} tracking-[0.3em]`}
+                />
               </FormControl>
               <FormMessage />
             </FormItem>
           )}
         />
         {serverError ? <p className="text-sm text-destructive">{serverError}</p> : null}
-        <Button type="submit" disabled={verifying} className="mt-2 w-full">
+        <Button type="submit" disabled={verifying} className={SUBMIT_CLASS}>
           {verifying ? t('otp.verifying') : t('otp.verify')}
         </Button>
         <button
@@ -277,14 +292,14 @@ export function LoginPage() {
           aria-hidden
           className="absolute -bottom-32 -left-16 size-80 rounded-full bg-primary-foreground/10 blur-3xl dark:bg-foreground/5"
         />
-        <div className="relative flex h-full flex-col justify-center gap-4 p-6 py-10 lg:p-16">
-          <div className="flex size-12 items-center justify-center rounded-xl bg-primary-foreground/15 text-primary-foreground dark:bg-foreground/10 dark:text-foreground">
-            <GraduationCap className="size-7" />
+        <div className="relative flex h-full flex-col justify-center gap-5 p-6 py-10 lg:p-16">
+          <div className="flex size-14 items-center justify-center rounded-xl bg-primary-foreground/15 text-primary-foreground dark:bg-foreground/10 dark:text-foreground">
+            <GraduationCap className="size-8" />
           </div>
-          <h1 className="text-3xl font-semibold text-primary-foreground dark:text-foreground">
+          <h1 className="text-4xl font-semibold tracking-tight text-primary-foreground dark:text-foreground">
             {tCommon('appName')}
           </h1>
-          <p className="max-w-xs text-sm text-primary-foreground/85 dark:text-foreground/80">
+          <p className="max-w-sm text-base leading-relaxed text-primary-foreground/85 dark:text-foreground/80">
             {t('tagline')}
           </p>
           <div className="h-1 w-12 rounded-full bg-brand-amber" />
@@ -296,7 +311,7 @@ export function LoginPage() {
           <LanguageToggle />
           <ThemeToggle />
         </div>
-      <Card className="w-full max-w-sm">
+      <Card className="w-full max-w-md [--card-spacing:--spacing(7)]">
         <CardHeader>
           {intendedRole ? (
             <Link
@@ -307,19 +322,21 @@ export function LoginPage() {
               {t('backToRoleSelect')}
             </Link>
           ) : null}
-          <CardTitle>
+          <CardTitle className="font-heading text-2xl font-semibold tracking-tight md:text-3xl">
             {intendedRole ? t('signInAs', { role: tCommon(`roles.${intendedRole}.label`) }) : t('title')}
           </CardTitle>
-          <CardDescription>{intendedRole ? t('subtitleForRole') : t('subtitle')}</CardDescription>
+          <CardDescription className="text-base">
+            {intendedRole ? t('subtitleForRole') : t('subtitle')}
+          </CardDescription>
         </CardHeader>
         <CardContent>
           {intendedRole === 'guardian' ? (
             <Tabs defaultValue="otp">
-              <TabsList className="mb-4 w-full">
-                <TabsTrigger value="otp" className="flex-1">
+              <TabsList className="mb-5 h-11 w-full">
+                <TabsTrigger value="otp" className="flex-1 text-sm">
                   {t('otp.tabOtp')}
                 </TabsTrigger>
-                <TabsTrigger value="password" className="flex-1">
+                <TabsTrigger value="password" className="flex-1 text-sm">
                   {t('otp.tabPassword')}
                 </TabsTrigger>
               </TabsList>
