@@ -40,6 +40,21 @@
   },
   "language": "Language",
   "menu": "Menu",
+  "switchView": "Switch view",
+  "roles": {
+    "school_admin": {
+      "label": "School Admin",
+      "description": "Head teacher, director & office staff"
+    },
+    "teacher": {
+      "label": "Teacher",
+      "description": "Mark attendance & send class notices"
+    },
+    "guardian": {
+      "label": "Guardian / Parent",
+      "description": "Track your child's attendance & notices"
+    }
+  },
   "theme": {
     "label": "Theme",
     "light": "Light",

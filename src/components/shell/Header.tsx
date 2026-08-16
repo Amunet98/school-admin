@@ -3,6 +3,7 @@ import { GraduationCap, LogOut, Menu } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { LanguageToggle } from './LanguageToggle'
 import { ThemeToggle } from './ThemeToggle'
+import { RoleSwitcher } from './RoleSwitcher'
 import { useAuth } from '@/auth/AuthProvider'
 
 interface HeaderProps {
@@ -32,6 +33,7 @@ export function Header({ onMenuClick }: HeaderProps) {
       </span>
       <span className="truncate text-base font-semibold">{t('appName')}</span>
       <div className="ml-auto flex items-center gap-2">
+        <RoleSwitcher />
         <LanguageToggle />
         <ThemeToggle />
         <Button type="button" variant="ghost" size="icon" aria-label={t('logout')} onClick={logout}>

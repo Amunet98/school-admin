@@ -71,9 +71,22 @@ is typed `string` here, not `number`.
 - Promote has no server-side dry-run; the "preview" step shows the current
   active roster of the source section client-side before the one-shot
   confirm call.
-- A dual-role account (teacher **and** guardian, like the seed
-  `9800000002` login) always lands in `/teach/...` on login/home-redirect —
-  there is no in-app switcher to reach `/guardian/...`; that account's
-  guardian view is only reachable by navigating the URL directly. Fine for
-  the pilot's actual guardians (single-role accounts), but worth a role
-  switcher in `Header` before this matters for a real dual-role user.
+
+## Entry point and role switching
+
+Unauthenticated `/` redirects to `/welcome` (`WelcomePage.tsx`) — a
+minimal role-picker (School Admin / Teacher / Guardian cards) rather than
+dropping straight into the credentials form. Each card links to
+`/login?role=<role>`; `LoginPage` reads that param to tailor its heading
+and, on successful login, prefers landing on that role's home *if the
+account actually holds it* (`src/lib/role-home.ts#resolveHome`) — falling
+back silently to the admin > teacher > guardian priority order otherwise.
+`resolveHome` and its `ROLE_HOME` map are the single source of truth for
+role → landing route; `HomeRedirect` (`router.tsx`), `LoginPage`, and
+`RoleSwitcher` all call into it rather than each hardcoding the priority
+order.
+
+A dual-role account (teacher **and** guardian, like the seed
+`9800000002` login) gets a `RoleSwitcher` dropdown in `Header` (only
+rendered when the account holds 2+ switchable roles) to jump between
+`/admin`, `/teach`, and `/guardian` without logging out.

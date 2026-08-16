@@ -3,8 +3,8 @@ import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { useTranslation } from 'react-i18next'
-import { Navigate } from 'react-router-dom'
-import { GraduationCap } from 'lucide-react'
+import { Link, Navigate, useSearchParams } from 'react-router-dom'
+import { ArrowLeft, GraduationCap } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
@@ -13,12 +13,19 @@ import { LanguageToggle } from '@/components/shell/LanguageToggle'
 import { ThemeToggle } from '@/components/shell/ThemeToggle'
 import { useAuth } from '@/auth/AuthProvider'
 import { ApiError } from '@/api/client'
+import { resolveHome } from '@/lib/role-home'
+import type { UserRole } from '@/api/types'
+
+const KNOWN_ROLES: UserRole[] = ['school_admin', 'teacher', 'guardian']
 
 export function LoginPage() {
   const { t } = useTranslation('auth')
   const { t: tCommon } = useTranslation('common')
   const { login, isAuthenticated, roles } = useAuth()
   const [serverError, setServerError] = useState<string | null>(null)
+  const [searchParams] = useSearchParams()
+  const roleParam = searchParams.get('role')
+  const intendedRole = KNOWN_ROLES.includes(roleParam as UserRole) ? (roleParam as UserRole) : null
 
   const schema = useMemo(
     () =>
@@ -38,12 +45,7 @@ export function LoginPage() {
   })
 
   if (isAuthenticated) {
-    const home = roles?.includes('school_admin')
-      ? '/admin/academic-years'
-      : roles?.includes('teacher')
-        ? '/teach/sections'
-        : '/guardian/children'
-    return <Navigate to={home} replace />
+    return <Navigate to={resolveHome(roles ?? [], intendedRole)} replace />
   }
 
   async function onSubmit(values: z.infer<typeof schema>) {
@@ -91,8 +93,19 @@ export function LoginPage() {
         </div>
       <Card className="w-full max-w-sm">
         <CardHeader>
-          <CardTitle>{t('title')}</CardTitle>
-          <CardDescription>{t('subtitle')}</CardDescription>
+          {intendedRole ? (
+            <Link
+              to="/welcome"
+              className="mb-1 inline-flex w-fit items-center gap-1 text-xs text-muted-foreground hover:text-foreground"
+            >
+              <ArrowLeft className="size-3.5" />
+              {t('backToRoleSelect')}
+            </Link>
+          ) : null}
+          <CardTitle>
+            {intendedRole ? t('signInAs', { role: tCommon(`roles.${intendedRole}.label`) }) : t('title')}
+          </CardTitle>
+          <CardDescription>{intendedRole ? t('subtitleForRole') : t('subtitle')}</CardDescription>
         </CardHeader>
         <CardContent>
           <Form {...form}>

@@ -1,5 +1,6 @@
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { LoginPage } from '@/pages/LoginPage'
+import { WelcomePage } from '@/pages/WelcomePage'
 import { NoAccessPage } from '@/pages/NoAccessPage'
 import { AdminShell } from '@/components/shell/AdminShell'
 import { TeacherShell } from '@/components/shell/TeacherShell'
@@ -20,20 +21,19 @@ import { MyChildrenPage } from '@/pages/guardian/MyChildrenPage'
 import { ChildAttendancePage } from '@/pages/guardian/ChildAttendancePage'
 import { NoticesPage as GuardianNoticesPage } from '@/pages/guardian/NoticesPage'
 import { useAuth } from '@/auth/AuthProvider'
+import { resolveHome } from '@/lib/role-home'
 
 function HomeRedirect() {
   const { isAuthenticated, roles } = useAuth()
-  if (!isAuthenticated) return <Navigate to="/login" replace />
-  if (roles?.includes('school_admin')) return <Navigate to="/admin/academic-years" replace />
-  if (roles?.includes('teacher')) return <Navigate to="/teach/sections" replace />
-  if (roles?.includes('guardian')) return <Navigate to="/guardian/children" replace />
-  return <Navigate to="/no-access" replace />
+  if (!isAuthenticated) return <Navigate to="/welcome" replace />
+  return <Navigate to={resolveHome(roles ?? [])} replace />
 }
 
 export function AppRouter() {
   return (
     <Routes>
       <Route path="/" element={<HomeRedirect />} />
+      <Route path="/welcome" element={<WelcomePage />} />
       <Route path="/login" element={<LoginPage />} />
       <Route path="/no-access" element={<NoAccessPage />} />
 
