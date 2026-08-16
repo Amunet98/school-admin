@@ -38,7 +38,11 @@ export function LoginPage() {
   })
 
   if (isAuthenticated) {
-    const home = roles?.includes('school_admin') ? '/admin/academic-years' : '/teach/sections'
+    const home = roles?.includes('school_admin')
+      ? '/admin/academic-years'
+      : roles?.includes('teacher')
+        ? '/teach/sections'
+        : '/guardian/children'
     return <Navigate to={home} replace />
   }
 

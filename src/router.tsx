@@ -3,6 +3,7 @@ import { LoginPage } from '@/pages/LoginPage'
 import { NoAccessPage } from '@/pages/NoAccessPage'
 import { AdminShell } from '@/components/shell/AdminShell'
 import { TeacherShell } from '@/components/shell/TeacherShell'
+import { GuardianShell } from '@/components/shell/GuardianShell'
 import { RequireRole } from '@/auth/RequireRole'
 import { AcademicYearsPage } from '@/pages/admin/AcademicYearsPage'
 import { ClassesPage } from '@/pages/admin/ClassesPage'
@@ -15,6 +16,9 @@ import { NoticesPage as AdminNoticesPage } from '@/pages/admin/NoticesPage'
 import { MySectionsPage } from '@/pages/teacher/MySectionsPage'
 import { AttendancePage } from '@/pages/teacher/AttendancePage'
 import { NoticesPage as TeacherNoticesPage } from '@/pages/teacher/NoticesPage'
+import { MyChildrenPage } from '@/pages/guardian/MyChildrenPage'
+import { ChildAttendancePage } from '@/pages/guardian/ChildAttendancePage'
+import { NoticesPage as GuardianNoticesPage } from '@/pages/guardian/NoticesPage'
 import { useAuth } from '@/auth/AuthProvider'
 
 function HomeRedirect() {
@@ -22,6 +26,7 @@ function HomeRedirect() {
   if (!isAuthenticated) return <Navigate to="/login" replace />
   if (roles?.includes('school_admin')) return <Navigate to="/admin/academic-years" replace />
   if (roles?.includes('teacher')) return <Navigate to="/teach/sections" replace />
+  if (roles?.includes('guardian')) return <Navigate to="/guardian/children" replace />
   return <Navigate to="/no-access" replace />
 }
 
@@ -63,6 +68,20 @@ export function AppRouter() {
         <Route path="sections" element={<MySectionsPage />} />
         <Route path="sections/:id/attendance" element={<AttendancePage />} />
         <Route path="notices" element={<TeacherNoticesPage />} />
+      </Route>
+
+      <Route
+        path="/guardian"
+        element={
+          <RequireRole role="guardian">
+            <GuardianShell />
+          </RequireRole>
+        }
+      >
+        <Route index element={<Navigate to="children" replace />} />
+        <Route path="children" element={<MyChildrenPage />} />
+        <Route path="children/:id/attendance" element={<ChildAttendancePage />} />
+        <Route path="notices" element={<GuardianNoticesPage />} />
       </Route>
 
       <Route path="*" element={<Navigate to="/" replace />} />

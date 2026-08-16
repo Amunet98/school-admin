@@ -13,6 +13,10 @@
     "attendance": "Attendance",
     "notices": "Notices"
   },
+  "guardian": {
+    "myChildren": "My Children",
+    "notices": "Notices"
+  },
   "noAccess": {
     "title": "No access yet",
     "body": "Your account isn't set up for this app yet. Please contact your school admin."

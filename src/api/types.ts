@@ -237,3 +237,24 @@ export interface MarkAttendanceInput {
   date: string
   records: AttendanceRecordInput[]
 }
+
+// ---- Guardian ----
+
+export interface ChildEnrollmentSummary {
+  section: string
+  class: string
+  roll_no: number | null
+}
+
+export interface ChildSummary {
+  student_id: string
+  full_name: string
+  is_primary: boolean
+  current_enrollment: ChildEnrollmentSummary | null
+}
+
+export interface ChildAttendanceRecord {
+  date: string
+  date_bs: string
+  status: AttendanceStatus
+}

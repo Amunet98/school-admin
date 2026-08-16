@@ -1,0 +1,27 @@
+{
+  "myChildren": {
+    "title": "My Children",
+    "empty": "No children are linked to your account yet.",
+    "notEnrolled": "Not enrolled this year"
+  },
+  "attendance": {
+    "title": "Attendance",
+    "present": "Present",
+    "absent": "Absent",
+    "late": "Late",
+    "leave": "Leave",
+    "previousMonth": "Previous month",
+    "nextMonth": "Next month",
+    "empty": "No attendance recorded for this month"
+  },
+  "notices": {
+    "title": "Notices",
+    "empty": "No notices yet.",
+    "smsBadge": "SMS sent",
+    "audience": {
+      "school": "Whole school",
+      "class": "Class",
+      "section": "Section"
+    }
+  }
+}
