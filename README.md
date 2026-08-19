@@ -7,11 +7,14 @@
 [![PWA](https://img.shields.io/badge/PWA-installable-5a0fc8)](https://web.dev/progressive-web-apps/)
 [![i18n](https://img.shields.io/badge/i18n-ne%20%2F%20en-0ea5e9)](https://www.i18next.com)
 
-Staff-facing web app for [`school-backend`](https://github.com/Amunet98/school-backend)
+Staff- and guardian-facing web app for [`school-backend`](https://github.com/Amunet98/school-backend)
 — a multi-tenant school-management API for Nepali schools. Covers school-admin
 CRUD (academic years, classes, sections, teachers, students), a mobile-first
-attendance flow for class teachers, and notices (school-wide for admins,
-own-section for teachers).
+attendance flow for class teachers, notices (school-wide for admins,
+own-section for teachers, relevant notices for guardians), and a guardian
+portal (my children, monthly attendance) with phone+OTP login. A role-picker
+welcome screen routes each login to the right area, with an in-app switcher
+for dual-role accounts (e.g. a teacher who is also a guardian).
 
 Nepali (`ne`) is the default language, with an English toggle. Installable as a
 PWA. Light and dark themes.
@@ -67,7 +70,7 @@ src/
 ├── components/   # shared UI (shadcn/ui in components/ui)
 ├── i18n/         # react-i18next setup
 ├── locales/      # ne/ + en/ translation namespaces
-├── pages/        # admin + teacher screens
+├── pages/        # admin, teacher, and guardian screens
 └── lib/          # utils, incl. the single BS-date wrapper
 ```
 
@@ -75,7 +78,7 @@ Notes worth knowing before changing things:
 
 - **Every user-visible string goes through react-i18next.** Add a key to
   `src/locales/{ne,en}/<namespace>.json` rather than hardcoding text.
-  Namespaces: `common`, `auth`, `nav`, `admin`, `teacher`.
+  Namespaces: `common`, `auth`, `nav`, `admin`, `teacher`, `guardian`.
 - **All backend IDs are `BigInt`-as-string on the wire**, so every `id` /
   `*_id` field is typed `string` here, not `number`.
 - **Access tokens live in memory only** (cleared on reload, recovered via a
