@@ -23,3 +23,10 @@ dev-dist
 *.njsproj
 *.sln
 *.sw?
+
+# for Claude to read, not for the public repo. The repo is public; a note file
+# that is tracked is a note file that is published. Keep it a glob so a new one
+# cannot slip in under a name nobody thought to add.
+CLAUDE.md
+AGENTS.md
+*-design.md
